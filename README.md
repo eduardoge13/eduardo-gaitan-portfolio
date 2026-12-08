@@ -29,7 +29,7 @@ full-stack/APIs, data/MLOps, statistics/visualisation, testing/validation, and d
 Project-specific detail remains collapsed: reproducible R tooling, financial-report automation and
 a C#/.NET 8 Windows print agent with xUnit tests. Mentioning a tool in a chat or dependency manifest
 alone is not treated as proof of proficiency; additions were cross-checked against source use.
-Both languages and public CVs now state freelance/project availability of 10–20 hours per week.
+Both languages state the current search: full-time or long-term contract roles in Mexico City or remote from Mexico; freelance projects welcome. Six CV variants (A analytics, B applied AI, C public sector; EN/ES) live in `output/pdf/cv/` and are served at `/cv/`.
 Historical application attachments are preserved separately and are not overwritten by regeneration.
 
 ## CV downloads
