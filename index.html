@@ -21,8 +21,8 @@
   <title>Eduardo Gaitán | Economía, datos espaciales e IA en producción</title>
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261210f">
-  <script src="script.js?v=20261210f" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210g">
+  <script src="script.js?v=20261210g" defer></script>
   <script src="track.js?v=20261210-visitas" defer></script>
 </head>
 <body>
@@ -335,17 +335,31 @@
 
     <article class="nota" id="case-flights" aria-labelledby="flights-title">
       <header class="nota-cabeza">
-        <h3 id="flights-title" data-i18n="flights.title">Monitor de precios de vuelos</h3>
+        <h3 id="flights-title" data-i18n="flights.title">Radar de vuelos: cotizador por Telegram, recolectores y landing</h3>
         <p class="nota-meta" data-i18n="flights.meta">2026. Producto de datos.</p>
       </header>
       <dl class="nota-cuerpo">
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="flights.q">¿Cuándo es de verdad bajo el precio de un vuelo para una ruta concreta?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="flights.d">Precios por ruta reunidos por un colector que corre como servicio en una PC con Windows.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="flights.m">Cada ruta tiene su propio umbral: el promedio de sus precios menos una desviación estándar si es nacional, o menos dos si es internacional. Una API en FastAPI guarda los datos en el servidor y n8n sube un reporte en Excel a Google Drive.</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="flights.r">Una lista de seguimiento que marca las rutas por debajo de su umbral, con su reporte en Excel.</dd>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="flights.d">Precios de Google Flights reunidos con dos fuentes (SearchApi y la biblioteca fast-flights) por un recolector que corre como servicio en una PC con Windows y los envía a una API en un servidor.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="flights.m">Cada ruta tiene su propio umbral: el promedio de sus precios menos una desviación estándar si es nacional, o menos dos si es internacional. Para que no lo bloqueen, el recolector espera de 1 a 3 segundos entre consultas, corre cada una en un proceso aislado con límite de 120 segundos, consulta cada 4 u 8 horas, respeta un tope mensual en la fuente de pago y maneja los errores 429 (demasiadas peticiones). Una API en FastAPI guarda los datos y n8n sube un reporte en Excel a Google Drive.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="flights.r">Una lista de seguimiento que marca las rutas por debajo de su umbral, con su reporte en Excel. Además, un bot de Telegram cotiza viajes: con «/cotizar MEX MAD 2026-10-18 2026-10-28 2» responde hasta cinco opciones con enlace validado de Google Flights, precio, aerolínea y escalas, y arma una propuesta en PDF con la marca de la agencia y un código QR. La landing de Blue Sky Travel (Astro, nginx y Docker) lleva a esa conversación por WhatsApp.</dd>
           <dd class="cifra"><span class="cifra-valor" data-i18n="flights.fig">1 o 2 σ</span><span class="cifra-nota" data-i18n="flights.mean">σ es la desviación estándar: cuánto se mueve normalmente el precio de esa ruta. Un precio una o dos σ bajo el promedio es inusualmente bajo para esa ruta.</span></dd></div>
-        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="flights.l">Es una regla sobre el historial, no un pronóstico: marca precios bajos, pero no predice si bajarán más.</dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="flights.l">Es una regla sobre el historial, no un pronóstico: marca precios bajos, pero no predice si bajarán más. No hay medición de cuánto se usa el bot ni de la precisión de los precios, y el PDF de la imagen es una demostración. La API tiene 15 rutas y 15 funciones de prueba escritas.</dd></div>
       </dl>
+      <div class="nota-anexo">
+        <div class="galeria" role="group" aria-label="Piezas del radar de vuelos: propuesta en PDF y landing" data-i18n-label="gal.flights.label">
+          <div class="galeria-pista" tabindex="0">
+            <figure class="galeria-lamina" role="group" aria-label="1 / 2"><img src="assets/g-vuelos-pdf.webp" width="1000" height="878" loading="lazy" decoding="async" alt="Propuesta de vuelo de Blue Sky Travel de México a Madrid, con precio total estimado, tabla de detalle y un código QR." data-i18n-alt="gal.flights.1.alt"><figcaption data-i18n="gal.flights.1.cap">Propuesta en PDF que arma el bot: ruta, fechas, aerolínea, precio por persona y un código QR a la búsqueda validada. Es una demostración y el nombre de la persona está tapado.</figcaption></figure>
+            <figure class="galeria-lamina" role="group" aria-label="2 / 2"><img src="assets/g-vuelos-landing.webp" width="1642" height="610" loading="lazy" decoding="async" alt="Parte superior de la página de Blue Sky Travel en escritorio, con una fotografía de montañas, y en móvil." data-i18n-alt="gal.flights.2.alt"><figcaption data-i18n="gal.flights.2.cap">Landing de Blue Sky Travel en línea, en escritorio y en móvil: una sola página en Astro que lleva a la conversación por WhatsApp.</figcaption></figure>
+          </div>
+          <div class="galeria-control" hidden>
+            <button type="button" class="galeria-prev" data-i18n="gal.prev">Anterior</button>
+            <span class="galeria-cuenta" aria-live="polite">1 / 2</span>
+            <button type="button" class="galeria-next" data-i18n="gal.next">Siguiente</button>
+          </div>
+        </div>
+      </div>
+      <p class="nota-enlaces"><a href="https://blueskytravelmx.com" target="_blank" rel="noopener"><span data-i18n="link.bluesky">Landing de Blue Sky Travel</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></p>
     </article>
 
     <h3 class="otros-titulo" data-i18n="others.production">Otros sistemas</h3>
