@@ -53,8 +53,6 @@
       'market.fig': '23%',
       'market.mean': 'In half of the cases the model was off by 23% or less; a simple rule, by 74%. It is about three times as accurate as that baseline.',
       'market.l': 'The business data belongs to the client; only the methods, the validation metrics and aggregate orders per day are published here.',
-      'market.whyTitle': 'Checked against reality',
-      'market.why': 'Twenty-eight days after opening, the study was compared with what happened: 6.2 orders a day against 5.6 expected by the simulation, within the forecast range. The 7-day BI forecast failed: its mean percentage error (MAPE) was 83% and the naive forecast (repeat the last value) beat it, because it overfitted the opening weekend. The failure was reported as is. The estimated break-even point is 9.8 orders a day.',
       'housing.title': 'Housing prices in Monterrey',
       'housing.meta': 'August 2026. Public data. A 17-slide deck for developers.',
       'housing.q': 'What explains the listed price of a house across 12 municipalities in the Monterrey area?',
