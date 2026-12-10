@@ -21,8 +21,8 @@
   <title>Eduardo Gaitán | Economía, datos espaciales e IA en producción</title>
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261210g">
-  <script src="script.js?v=20261210g" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210i">
+  <script src="script.js?v=20261210i" defer></script>
   <script src="track.js?v=20261210-visitas" defer></script>
 </head>
 <body>
@@ -88,6 +88,17 @@
       <span class="puerta-texto" data-i18n="doors.productionText">Pronósticos, lectura de documentos con Claude y sistemas que usan negocios en México.</span>
     </a>
   </nav>
+
+  <section class="linea destacados" id="destacados" aria-labelledby="hl-title">
+    <h2 id="hl-title" data-i18n="hl.title">Datos destacados</h2>
+    <ul class="destacados-lista">
+      <li><span class="destacado-valor">2.1 → 0.74</span><span class="destacado-texto" data-i18n="hl.1">El error de un pronóstico de demanda, medido contra un pronóstico ingenuo (RMSSE), bajó de 2.1 a 0.74 entre febrero y abril de 2026.</span></li>
+      <li><span class="destacado-valor">87,498 tareas</span><span class="destacado-texto" data-i18n="hl.2">Una corrida del pronóstico lee 91.4 millones de filas y lanza 87,498 tareas de modelo en 255.9 minutos, con 7 trabajadores en paralelo.</span></li>
+      <li><span class="destacado-valor">23 % contra 74 %</span><span class="destacado-texto" data-i18n="hl.3">Error mediano de un modelo de mercado en municipios que no vio, contra el de un pronóstico ingenuo: validación dejando un municipio fuera.</span></li>
+      <li><span class="destacado-valor">14,814 registros</span><span class="destacado-texto" data-i18n="hl.4">2,469 municipios por 6 años en el atlas de luz nocturna; todas las claves casan con el marco de INEGI y tres errores propios se corrigieron y se publicaron.</span></li>
+      <li><span class="destacado-valor">Peor que el ingenuo</span><span class="destacado-texto" data-i18n="hl.5">Cuando un pronóstico de BI falló frente a la realidad, lo reporté así: MAPE de 83 % y peor que el pronóstico ingenuo.</span></li>
+    </ul>
+  </section>
 
   <section class="linea" id="investigacion" aria-labelledby="research-title">
     <h2 id="research-title" data-i18n="doors.research">Investigación y política pública</h2>
@@ -370,6 +381,19 @@
       <li id="case-punto-clave"><span class="otro-nombre">Punto Clave</span> <span class="otro-texto" data-i18n="puntoclave.text">Tienda en Next.js con pagos de Stripe en producción, 3D Secure y SPEI.</span> <span class="otro-fecha">2026</span> <a class="otro-enlace" href="https://puntoclaveshop.com.mx/" target="_blank" rel="noopener"><span data-i18n="link.store">Tienda</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></li>
       <li id="case-smart-cfo"><span class="otro-nombre">SmartCFO AI</span> <span class="otro-texto" data-i18n="smartcfo.text">Colaboración en un MVP de valuación de empresas y proyecciones financieras; producto privado.</span></li>
     </ul>
+    <div class="nota-anexo">
+      <div class="galeria galeria-angosta" role="group" aria-label="Tiendas en línea: Punto Clave y Yoga Verde" data-i18n-label="gal.shops.label">
+        <div class="galeria-pista" tabindex="0">
+          <figure class="galeria-lamina" role="group" aria-label="1 / 2"><img src="assets/punto-clave-catalogo.webp" width="350" height="663" loading="lazy" decoding="async" alt="Captura móvil de la tienda Punto Clave con un iPhone 17 en oferta y un botón para pagar con tarjeta." data-i18n-alt="gal.shops.1.alt"><figcaption data-i18n="gal.shops.1.cap">Punto Clave: tarjeta de producto en móvil, con foto, precio, disponibilidad y pago con tarjeta o por WhatsApp. Captura pública del 4 de noviembre de 2026, sin ninguna compra.</figcaption></figure>
+          <figure class="galeria-lamina" role="group" aria-label="2 / 2"><img src="assets/yoga-verde-producto.webp" width="390" height="844" loading="lazy" decoding="async" alt="Captura móvil de la tienda Yoga Verde con una crema corporal de leche de coco." data-i18n-alt="gal.shops.2.alt"><figcaption data-i18n="gal.shops.2.cap">Yoga Verde: página de producto de la tienda pública, con su ficha, ruta de navegación y carrito.</figcaption></figure>
+        </div>
+        <div class="galeria-control" hidden>
+          <button type="button" class="galeria-prev" data-i18n="gal.prev">Anterior</button>
+          <span class="galeria-cuenta" aria-live="polite">1 / 2</span>
+          <button type="button" class="galeria-next" data-i18n="gal.next">Siguiente</button>
+        </div>
+      </div>
+    </div>
     <h3 class="otros-titulo" data-i18n="others.engineering">Ingeniería, en conteos</h3>
     <p class="otros-intro" data-i18n="others.engineeringIntro">Conteos tomados del código. Un commit es un cambio guardado en el historial; un caso de prueba es una comprobación automática. Son conteos, no corridas, salvo donde dice «pasan».</p>
     <ul class="otros">

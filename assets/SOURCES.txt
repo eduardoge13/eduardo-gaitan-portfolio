@@ -44,3 +44,31 @@ Literata (TypeTogether) and Public Sans (USWDS), SIL Open Font License 1.1, lati
 
 pronostico-rmsse-corridas.webp, pronostico-rmsse-distribucion.webp
 Source: MLflow monitoring charts exported by the demand-forecasting project (private client): run_history_rmsse_trend.png and validation_rmsse_distribution.png of run 537a51f0. Resized to 1600 px wide and converted to WebP; data and labels unchanged. Charts with SKU or branch codes were not used.
+
+Added 2026-12-10 (image carousels, version B)
+
+g-atlas-*.webp (5 files)
+Source: ntl-viz/docs/capturas/escritorio-{pais,ciudad-cdmx,dispersion-vinculada,lectura-altos,erratas}.png. Real screenshots of the public atlas (public NASA/INEGI/CONEVAL data). Resized to 1400 px wide, converted to WebP.
+
+g-mercado-*.webp (3 files)
+Source: bearandchimps/estudio/graficas/03_mapa_demanda_sin_atender.png, 03_mapa_lisa_ise.png and bearandchimps/estudio/deck/img/validacion_enigh.png. Charts produced by the market study (private client; INEGI public data). Unchanged except resize and WebP conversion.
+
+g-vivienda-*.webp (4 files)
+Source: pitch-inmobiliario-datos/charts/{1_mercado,2_precio_m2,3_colonias,5_dispersion}.png. Descriptive charts of public housing listings. 4_modelo.png was not used (it prints n=785, the README says 791).
+
+g-pos-*.webp (3 files) and pos-cocina-limpia.webp
+Source: pitch-empresa/deck/img/{bc-mapa,bc-pronostico,bc-heatmap,bc-cocina}.png. Captures of the point-of-sale system of Bear&Chimps (private client), with no customer names or phones.
+
+g-tide-*.webp (3 files)
+Source: https://eduardoge13.github.io/tide-cycle-tracker/ captured 2026-12-10 at 390x844 @2x after loading the app's own fictional sample data (Ajustes > Cargar datos de ejemplo).
+
+g-clinica-*.webp (3 files)
+Source: pitch-empresa/deck/img/clinica/{03-paciente,04-val,06-cie-clip}.png. Captures of the outpatient system using demo data ("Paciente Demo Ejemplo", user @demo).
+
+g-vuelos-pdf.webp
+Source: flightradar-telegram-quotes/tmp/pdfs/cotizacion-preview-final.png (a demo proposal, folio DEMO202609). The name of the person in the header was covered with a solid box; cropped to the top section.
+
+g-vuelos-landing.webp
+Source: https://blueskytravelmx.com/ captured 2026-12-10 with Chrome at 1440x900 (cropped to 1200x610) and 390x844 @2x (cropped); composite of both.
+
+pronostico-rmsse-*.webp: see the entry above; run 537a51f0 reports 27,248 forecasts and 86,233 observations.
