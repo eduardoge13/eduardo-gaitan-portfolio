@@ -33,3 +33,11 @@ Source: https://eduardoge13.github.io/tide-cycle-tracker/, captured 2026-11-04 i
 The app started with no history. Used Ajustes > Cargar datos de ejemplo; the interface explicitly describes these as fictional and confirmed successful loading. Only this controlled sample history is pictured. Converted to WebP.
 
 No AI-generated imagery was added in this revision.
+
+Added 2026-12-10 (version B redesign)
+
+atlas-noche-2400.webp, atlas-noche-1200.webp
+Source: the ntl-viz atlas static export (web/out, commit 45648fc), default layer "Luz 2024", country view, captured at 2400x1250 with the side panels, controls and place labels hidden. Background #0a0a0a swapped for #04060b; no other pixel changes. Real map of public NASA/INEGI/CONEVAL data; no generated imagery.
+
+fonts/literata-latin-opsz-normal.woff2, fonts/public-sans-latin-wght-normal.woff2
+Literata (TypeTogether) and Public Sans (USWDS), SIL Open Font License 1.1, latin subset from @fontsource-variable 5.3.1. Self-hosted.
