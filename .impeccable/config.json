@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T19:42:17.646Z",
+        "reason": "falso positivo del escaneo estático: texto claro sobre la banda nocturna (imagen de fondo oscura); el escaneo renderizado de la URL pública da 0 hallazgos a 1440x900 y 390x844 (verificado 2026-12-10)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T19:42:17.671Z",
+        "reason": "falso positivo del escaneo estático: el contenedor interior de la banda noche lleva su propio relleno; el escaneo renderizado da 0 hallazgos a 1440x900 y 390x844 (verificado 2026-12-10)"
+      }
+    ]
+  }
+}
