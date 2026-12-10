@@ -21,8 +21,8 @@
   <title>Eduardo Gaitán | Economía, datos espaciales e IA en producción</title>
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261210c">
-  <script src="script.js?v=20261210c" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210d">
+  <script src="script.js?v=20261210d" defer></script>
   <script src="track.js?v=20261210-visitas" defer></script>
 </head>
 <body>
@@ -93,15 +93,16 @@
     <h2 id="research-title" data-i18n="doors.research">Investigación y política pública</h2>
 
     <article class="nota" id="case-ntl" aria-labelledby="ntl-title">
+      <!-- fuente: repo ntl-viz: output/web/ntl_2019..2024.json (2,469 filas por año); pipeline/geometrias/union_reporte.json; output/web/municipios.pmtiles (23,057,355 bytes); PRODUCT.md y web/src/components/Erratas.tsx (BUG-001..003); npx vitest run en web/ = 72 passed -->
       <header class="nota-cabeza">
         <h3 id="ntl-title" data-i18n="ntl.title">Luces nocturnas y pobreza municipal</h3>
         <p class="nota-meta" data-i18n="ntl.meta">2023 a 2026. Datos públicos. Capítulo de libro en revisión en la UNAM para su publicación por el PUED.</p>
       </header>
       <dl class="nota-cuerpo">
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="ntl.q">¿Qué tanto se parece el mapa de la luz que se ve de noche desde el espacio al mapa de la pobreza de cada municipio?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="ntl.d">Luz nocturna del satélite VIIRS de la NASA (Black Marble) de 2019 a 2024, porcentaje de población en pobreza por municipio del CONEVAL (2020) y límites municipales del INEGI, para los 2,469 municipios del país.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="ntl.m">Un pipeline geoespacial en Python y R calcula la luz media de cada municipio. Modelos que toman en cuenta a los municipios vecinos (SLX, de rezago espacial y de error espacial) prueban si la relación se sostiene al considerar la geografía. Como la luz de 2019 y 2020 viene en otra escala que la de 2021 en adelante, cada año se compara por orden (cuantiles) y no por valor. El atlas está hecho en Next.js con MapLibre y PMTiles.</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="ntl.r">Más luz suele ir con menos pobreza, pero no siempre. Al revisar el análisis original se encontraron tres errores de cálculo en la luz; están corregidos y documentados en una fe de erratas dentro del atlas.</dd>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="ntl.d">Luz nocturna del satélite VIIRS de la NASA (Black Marble) de 2019 a 2024, porcentaje de población en pobreza por municipio del CONEVAL (2020) y límites municipales del INEGI, para los 2,469 municipios del país. Las 2,469 claves casan con el Marco Geoestadístico 2020 en los seis años, sin faltantes: 14,814 registros de municipio por año.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="ntl.m">Un pipeline geoespacial en Python y R calcula la luz media de cada municipio. Modelos que toman en cuenta a los municipios vecinos (SLX, de rezago espacial y de error espacial) prueban si la relación se sostiene al considerar la geografía. Como la luz de 2019 y 2020 viene en otra escala que la de 2021 en adelante, cada año se compara por orden (cuantiles) y no por valor. El atlas está hecho en Next.js con MapLibre; el mapa de los 2,469 municipios se sirve como un solo archivo de teselas (PMTiles) de 23 MB.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="ntl.r">Más luz suele ir con menos pobreza, pero no siempre. Al auditar mi propio análisis encontré tres errores de cálculo en la luz: una normalización con el divisor equivocado, que daba valores estandarizados (z-scores) de hasta 1,252 cuando lo normal es no pasar de 3 o 4; el logaritmo de cero, que da menos infinito; y un doble promedio que reordenaba la clasificación de municipios. Están corregidos y expuestos en una fe de erratas dentro del atlas, que muestra también los datos con error, y 72 pruebas automatizadas los cubren y pasan.</dd>
           <dd class="cifra"><span class="cifra-valor" data-i18n="ntl.fig">ρ = −0.26</span><span class="cifra-nota" data-i18n="ntl.mean">Correlación de rangos (Spearman) entre la luz de 2024 y la pobreza de 2020: negativa y débil. Los municipios más iluminados tienden a ser menos pobres, con muchas excepciones.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="ntl.l">La medición municipal de pobreza más reciente es de 2020, así que la luz de los años siguientes no tiene contraparte oficial. En los municipios más brillantes la luz se satura y ya no los distingue entre sí. Una correlación no prueba que una cosa cause la otra.</dd></div>
       </dl>
@@ -109,6 +110,7 @@
     </article>
 
     <article class="nota" id="case-market-study" aria-labelledby="market-title">
+      <!-- fuente: repo del estudio (privado): datos/procesado/huff_validacion_loo.json (22.90 vs 73.92, 8 municipios); README.md secciones Validación y Descartado (R² 0.745/0.743/0.714; ResNet-18 R² OOS 0.410 vs 0.275, IC cruza cero); informe/edicion-5-resumen-en.md líneas 11-23 (6.2 vs 5.6; MAPE 83 %; equilibrio 9.8) -->
       <header class="nota-cabeza">
         <h3 id="market-title" data-i18n="market.title">Demanda, competencia y capital para un restaurante</h3>
         <p class="nota-meta" data-i18n="market.meta">Septiembre y octubre de 2026. Cliente confidencial.</p>
@@ -116,23 +118,28 @@
       <dl class="nota-cuerpo">
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="market.q">¿Dónde está la demanda, quién compite por ella y cuánto capital hace falta para abrir?</dd></div>
         <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="market.d">El directorio de negocios del INEGI (DENUE) para ubicar a la competencia, otros datos del INEGI y la operación del cliente.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="market.m">Un modelo de atracción que reparte la demanda según la distancia y el atractivo de cada local (modelo de Huff), calibrado y probado con datos que no usó para ajustarse. Regresiones que consideran a las zonas vecinas (OLS, SAR y SEM), validadas por bloques geográficos para no premiar al modelo por la simple cercanía. Agrupación de la competencia, pronósticos de series de tiempo (ETS y SARIMA) y 20,000 escenarios simulados (Monte Carlo) para el plan de capital, con un análisis de qué supuesto pesa más en el resultado (sensibilidad de Sobol).</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="market.r">Con datos que no vio, el error mediano del modelo de demanda fue de 23 %, contra 74 % de una línea base simple. Se entregó como reporte reproducible en Python y presentación para inversionistas.</dd>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="market.m">Un modelo de atracción que reparte la demanda según la distancia y el atractivo de cada local (modelo de Huff), calibrado y probado dejando fuera un municipio a la vez (8 municipios), para medirlo siempre con datos que no usó al ajustarse. Regresiones que consideran a las zonas vecinas (OLS, SAR y SEM), validadas por bloques geográficos para no premiar al modelo por la simple cercanía. Agrupación de la competencia, pronósticos de series de tiempo (ETS y SARIMA) y 20,000 escenarios simulados (Monte Carlo) para el plan de capital, con un análisis de qué supuesto pesa más en el resultado (sensibilidad de Sobol).</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="market.r">Con datos que no vio, el error mediano del modelo de demanda fue de 23 %, contra 74 % de una línea base simple. En la validación por 5 bloques geográficos, la regresión simple (OLS) explicó 74.5 % de la variación (R² 0.745), lo mismo que la espacial (SAR, 0.743) y más que LightGBM (0.714), así que se eligió la simple. Una red neuronal sobre imágenes de satélite Sentinel-2 (ResNet-18) se probó y se descartó porque su mejora no era confiable; el resultado negativo quedó publicado en el estudio. Se entregó como reporte reproducible en Python y presentación para inversionistas.</dd>
           <dd class="cifra"><span class="cifra-valor" data-i18n="market.fig">23 %</span><span class="cifra-nota" data-i18n="market.mean">En la mitad de los casos el modelo se equivocó 23 % o menos; una regla simple, 74 %. Es unas tres veces más preciso que esa línea base.</span></dd></div>
-        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="market.l">Los datos y las cifras del negocio son del cliente; aquí sólo se publican los métodos y las métricas de validación.</dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="market.l">Los datos del negocio son del cliente; aquí sólo se publican los métodos, las métricas de validación y pedidos al día en agregado.</dd></div>
       </dl>
+      <div class="nota-anexo">
+        <h4 data-i18n="market.whyTitle">Medido contra la realidad</h4>
+        <p class="nota-porque" data-i18n="market.why">A los 28 días de abrir, el estudio se comparó con lo que pasó: 6.2 pedidos al día reales contra 5.6 esperados por la simulación, dentro de lo previsto. El pronóstico de 7 días hecho con BI falló: su error porcentual medio (MAPE) fue de 83 % y le ganó el pronóstico ingenuo (repetir lo último), porque se ajustó de más al fin de semana de inauguración. El fallo se reportó tal cual. El punto de equilibrio estimado es de 9.8 pedidos al día.</p>
+      </div>
     </article>
 
     <article class="nota" id="case-housing" aria-labelledby="housing-title">
+      <!-- fuente: repo pitch-inmobiliario-datos: data/resumen_mty.json (n_anuncios 936, mercado_total_publicado 9653, 12 municipios, r2 0.85); README.md (error mediano fuera de muestra 19 %; brecha 5.7× por m² de terreno) -->
       <header class="nota-cabeza">
         <h3 id="housing-title" data-i18n="housing.title">Precios de vivienda en Monterrey</h3>
         <p class="nota-meta" data-i18n="housing.meta">Agosto de 2026. Datos públicos. Presentación de 17 láminas para desarrolladores.</p>
       </header>
       <dl class="nota-cuerpo">
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="housing.q">¿Qué explica el precio publicado de una casa en 12 municipios del área de Monterrey?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="housing.d">9,653 anuncios públicos reunidos con Playwright. Después de la limpieza quedaron 936 casas en 12 municipios, y 791 observaciones entraron al modelo.</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="housing.d">Del inventario publicado de 9,653 anuncios, reunidos con Playwright, quedaron 936 casas limpias en 12 municipios.</dd></div>
         <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="housing.m">Una regresión de precios hedónicos: estima cuánto suma al precio cada característica de la casa y de su ubicación. Se validó en 5 partes (validación cruzada KFold): el modelo se ajusta con cuatro quintas partes de los datos y se mide con la quinta que no vio, cinco veces.</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="housing.r">El modelo explica alrededor de 85 % de la variación de los precios (R² de 0.85) y, en casas que no vio, su error mediano fue de 19 %.</dd>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="housing.r">El modelo explica alrededor de 85 % de la variación de los precios (R² de 0.85) y, en casas que no vio, su error mediano fue de 19 %. El metro cuadrado de terreno en San Pedro Garza García se anuncia 5.7 veces más caro que en Cadereyta Jiménez.</dd>
           <dd class="cifra"><span class="cifra-valor" data-i18n="housing.fig">19 %</span><span class="cifra-nota" data-i18n="housing.mean">En la mitad de las casas que el modelo no había visto, el precio estimado quedó a 19 % o menos del precio publicado.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="housing.l">Son precios de anuncio, no de venta. El modelo describe asociaciones entre el precio y las características; no son efectos causales.</dd></div>
       </dl>
@@ -148,14 +155,15 @@
     <h2 id="production-title" data-i18n="doors.production">Datos e IA en producción</h2>
 
     <article class="nota" id="case-forecasting" aria-labelledby="forecast-title">
+      <!-- fuente: repo privado del pronóstico: docs/forecasting/SESSION_BOTTLENECKS_28042026.md (91.4M filas, 87,498 tareas, 350 bloques, 7 workers, 255.9 min); src/forecasting/stats.json (6,744,172 filas); docs/forecasting/CHANGELOG.md 2026-04-23 (SARIMA 88 %, 1.155 vs 1.208, ~14M vs 5-7M); output/reporting/mlflow_history/run_history_metadata.json (96 corridas, 9-abr-2026); output/reporting/mlflow_model_registry/ (13 paquetes); RMSSE, MAE y capturas: reportes de MLflow de la corrida 537a51f0 -->
       <header class="nota-cabeza">
         <h3 id="forecast-title" data-i18n="forecast.title">Pronóstico de demanda para un distribuidor</h3>
         <p class="nota-meta" data-i18n="forecast.meta">Septiembre de 2025 a mayo de 2026. Con SmartCFO AI. Sistemas privados del cliente.</p>
       </header>
       <dl class="nota-cuerpo">
-        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="forecast.q">¿Cuánto venderá cada sucursal de los productos de cada fabricante en las próximas 52 semanas?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="forecast.d">Unas 4,940 series de ventas, una por cada combinación de sucursal y fabricante, en BigQuery, con el calendario mexicano como variable.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="forecast.m">Se comparan modelos candidatos (Prophet y XGBoost, con SARIMA como referencia; para ventas intermitentes, con muchas semanas en cero, también Croston/SBC) por su error en 4 semanas que el modelo no vio, y un modelo nuevo sólo reemplaza al vigente si se equivoca menos. La validación se repitió en varias corridas. Todo vive en un pipeline de Kedro que corre en Cloud Build; MLflow guarda cada corrida (96 registradas) y las versiones de los modelos. Al vectorizar el código (procesar las series en bloque en lugar de una por una), el pipeline corrió 93 veces más rápido, y una falla que producía pronósticos planos quedó documentada y corregida.</p></details></dd></div>
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="forecast.q">¿Cuántas cajas venderá cada sucursal en las próximas 52 semanas?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="forecast.d">Historial de ventas e inventario del distribuidor, medido en cajas, en BigQuery, con el calendario mexicano como variable. Una corrida completa lee 91.4 millones de filas de inventario y lanza 87,498 tareas de modelo (350 bloques, 7 procesos en paralelo con Dask, Prophet y XGBoost); la fase de pronóstico tardó 255.9 minutos y el resultado es una tabla de 6,744,172 filas de pronóstico para BigQuery.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="forecast.m">Se comparan modelos candidatos (Prophet y XGBoost, con SARIMA como referencia; para ventas intermitentes, con muchas semanas en cero, también Croston/SBC) por su error en 4 semanas que el modelo no vio, y un modelo nuevo sólo reemplaza al vigente si se equivoca menos. La validación se repitió en varias corridas. Todo vive en un pipeline de Kedro de 22 pasos, orquestado con Prefect y ejecutado en Cloud Build. Hay un historial de 96 corridas en MLflow (reporte de abril de 2026) y 13 paquetes de pronóstico guardados en el registro de modelos, cada uno con su manifiesto y su validación.</p></details></dd></div>
         <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="forecast.r">En la validación más reciente, de abril de 2026, se evaluaron alrededor de 27,000 pronósticos con 4 semanas retenidas: el RMSSE promedio fue de 0.74 y la mediana, de 0.56, y 8 de cada 10 quedaron por debajo de 1. La primera corrida, en febrero de 2026, había dado 2.1, peor que el pronóstico ingenuo; la selección de modelos y el ajuste lo bajaron a 0.67 dos días después, y se mantuvo entre 0.67 y 0.78 en las corridas siguientes. El error absoluto medio fue de 6.3 cajas por semana pronosticada.</dd>
           <dd class="cifra"><span class="cifra-valor" data-i18n="forecast.fig">RMSSE 0.74</span><span class="cifra-nota" data-i18n="forecast.mean">RMSSE compara el error del modelo con el de un pronóstico ingenuo (repetir lo último): menor a 1 es mejor que el ingenuo; 0.74 ≈ 26 % menos error. La primera corrida dio 2.1.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="forecast.l">La ventana de validación, de 4 semanas, es corta frente al horizonte de 52. Uno de cada diez pronósticos evaluados queda con un RMSSE de 1.41 o más (percentil 90): ahí el modelo todavía no le gana al ingenuo. Los datos y el código son del cliente.</dd></div>
@@ -165,25 +173,13 @@
         <figure class="captura"><img src="assets/pronostico-rmsse-distribucion.webp" width="1600" height="567" loading="lazy" decoding="async" alt="Histograma y curva acumulada del RMSSE de validación por pronóstico: la mayoría de los valores se concentra entre 0.2 y 1, con una cola larga hacia la derecha; la curva acumulada pasa de 0.8 cerca de un RMSSE de 1." data-i18n-alt="forecast.fig2Alt"><figcaption data-i18n="forecast.fig2Cap">Captura del monitoreo en MLflow. Validación con 4 semanas retenidas en una corrida de abril de 2026: 27,248 pronósticos evaluados y 86,233 observaciones. A la izquierda, cada barra cuenta cuántos pronósticos caen en ese rango de RMSSE; a la derecha, la proporción acumulada. Media 0.743, mediana 0.562, percentil 90 1.41: alrededor de 8 de cada 10 quedan por debajo de 1.</figcaption></figure>
         <h4 data-i18n="forecast.whyTitle">¿Por qué RMSSE y no porcentaje de error (MAPE)?</h4>
         <p class="nota-porque" data-i18n="forecast.why">Cada producto vende en una escala distinta: unos venden décimas de caja por semana y otros, decenas. Un error en porcentaje se dispara con las ventas pequeñas: pronosticar una caja cuando se vendió una décima ya es un error de 900 %. En esta validación el MAPE salía alrededor de 800 %, una cifra que no dice nada útil, y por eso se descartó. El RMSSE mide el error de cada serie contra su propia variación histórica, así que sí se puede promediar entre productos grandes y chicos.</p>
+        <h4 data-i18n="forecast.note2Title">Lo que aprendí: ganar en la métrica no basta</h4>
+        <p class="nota-porque" data-i18n="forecast.note2">En una validación, SARIMA «ganaba» en 88 % de las combinaciones de producto y sucursal (RMSSE de 1.155 contra 1.208 de Prophet), pero sus pronósticos eran planos: repetían casi el mismo número cada semana. Sumados, daban unos 14 millones de unidades en el indicador del tablero, contra 5 a 7 millones reales. Se retiró con una regla explícita en la consulta y en la configuración, y quedó documentado.</p>
       </div>
     </article>
 
-    <article class="nota" id="case-receipt-reader" aria-labelledby="receipt-title">
-      <header class="nota-cabeza">
-        <h3 id="receipt-title" data-i18n="receipt.title">Lector de tickets con Claude</h3>
-        <p class="nota-meta" data-i18n="receipt.meta">Bear &amp; Chimps, julio a octubre de 2026. En producción.</p>
-      </header>
-      <dl class="nota-cuerpo">
-        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="receipt.q">¿Cómo pasar los tickets de compra de una cocina a la contabilidad sin capturarlos a mano?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="receipt.d">Fotos de los tickets de compra del negocio.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="receipt.m">La API de Claude lee cada foto y devuelve los datos en un formato fijo (salidas estructuradas), que se valida contra un esquema antes de guardarse. Cada llamada tiene un control de costo y hay un modelo local de respaldo (Qwen3-VL).</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="receipt.r">El lector está en producción y cuesta alrededor de US$0.02 por ticket.</dd>
-          <dd class="cifra"><span class="cifra-valor" data-i18n="receipt.fig">US$0.02</span><span class="cifra-nota" data-i18n="receipt.mean">Leer 100 tickets cuesta unos 2 dólares en llamadas al modelo.</span></dd></div>
-        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="receipt.l">El modelo propone y una persona aprueba antes de que algo se registre.</dd></div>
-      </dl>
-    </article>
-
     <article class="nota" id="case-pos" aria-labelledby="pos-title">
+      <!-- fuente: repo del POS (rama de producción): pos/pruebas/ (64 reglas-*, 39 humo-*), pos/pruebas/correr-todo.sh; lector: pos/server/contador-claude.ts y pos/contador-lector/LEEME.md -->
       <header class="nota-cabeza">
         <h3 id="pos-title" data-i18n="pos.title">Punto de venta de Bear &amp; Chimps</h3>
         <p class="nota-meta" data-i18n="pos.meta">Julio a octubre de 2026. En producción.</p>
@@ -192,8 +188,8 @@
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="pos.q">¿Cómo coordinar los pedidos de la web y de las plataformas de reparto entre cocina, empaque y reparto?</dd></div>
         <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="pos.d">Pedidos del sitio web y de plataformas de reparto, que llegan por webhooks firmados (avisos automáticos con una firma que se verifica), y pagos con tarjeta.</dd></div>
         <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="pos.m">Un sistema en Fastify, SQLite y React con una pantalla por estación (cocina, empaque y reparto) y bots de operación en Telegram. Los despliegues se hacen con un script que verifica el resultado y puede revertir el cambio.</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="pos.r">El sistema está en producción, cubierto por más de 1,300 pruebas automatizadas.</dd>
-          <dd class="cifra"><span class="cifra-valor" data-i18n="pos.fig">1,300+</span><span class="cifra-nota" data-i18n="pos.mean">Pruebas automáticas que revisan, en cada cambio, que lo que ya funcionaba siga funcionando.</span></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="pos.r">El sistema está en producción. Sus pruebas automatizadas incluyen 64 archivos de reglas de negocio y 39 pruebas de humo (recorridos rápidos en un navegador real para comprobar que lo básico funciona); un solo comando las corre todas y se detiene si alguna falla. Fotos de tickets de compra pasan por un lector con la API de Claude que devuelve los datos en un formato fijo (salidas estructuradas), con respaldo local con Qwen3-VL y aprobación humana antes de registrar nada.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="pos.fig">64 + 39</span><span class="cifra-nota" data-i18n="pos.mean">Archivos de pruebas automáticas: 64 de reglas de negocio y 39 recorridos en navegador. Revisan, en cada cambio, que lo que ya funcionaba siga funcionando. Son archivos contados, no un resultado de ejecución.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="pos.l">Está hecho para la operación de un solo negocio.</dd></div>
       </dl>
       <p class="nota-enlaces"><a href="https://bearandchimps.com" target="_blank" rel="noopener"><span data-i18n="link.business">Sitio del negocio</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></p>
@@ -230,6 +226,7 @@
     </article>
 
     <article class="nota" id="case-tide" aria-labelledby="tide-title">
+      <!-- fuente: repo tide-cycle-tracker: npx vitest run = 71 passed; src/ (mediana con menos de 6 ciclos, promedio ponderado desde 6) -->
       <header class="nota-cabeza">
         <h3 id="tide-title" data-i18n="tide.title">Tide</h3>
         <p class="nota-meta" data-i18n="tide.meta">Octubre de 2026. Código público con licencia no comercial.</p>
@@ -238,7 +235,7 @@
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="tide.q">¿Se puede estimar el próximo ciclo menstrual sin mandar datos íntimos a un servidor?</dd></div>
         <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="tide.d">Lo que la persona registra en su teléfono: fechas de cada ciclo y, si las usa, pruebas de ovulación (LH).</dd></div>
         <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="tide.m">Una aplicación web instalable (PWA) en React y TypeScript que guarda todo en el teléfono. Con pocos ciclos, la predicción usa la mediana; con seis o más, un promedio que pesa más los ciclos recientes; unas reglas de confianza indican qué tan segura es cada estimación. La ovulación se estima a partir de las pruebas LH. Pruebas con Vitest y publicación en GitHub Pages.</p></details></dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="tide.r">Funciona sin servidor: ningún dato sale del teléfono.</dd>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="tide.r">Funciona sin servidor: ningún dato sale del teléfono. Tiene 71 pruebas automatizadas, todas pasan.</dd>
           <dd class="cifra"><span class="cifra-valor" data-i18n="tide.fig">6 ciclos</span><span class="cifra-nota" data-i18n="tide.mean">Desde el sexto ciclo registrado, la predicción da más peso a los meses recientes; antes usa la mediana, que resiste mejor a un ciclo atípico.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="tide.l">Las estimaciones son estadísticas: con pocos ciclos registrados son menos seguras, y no sustituyen una consulta médica.</dd></div>
       </dl>
@@ -267,6 +264,16 @@
       <li id="case-bots"><span class="otro-nombre" data-i18n="bots.title">Bots de ventas y atención</span> <span class="otro-texto" data-i18n="bots.text">Telegram y WhatsApp para registrar ventas y comisiones, con Google Sheets, Drive y n8n.</span> <span class="otro-fecha" data-i18n="bots.date">2025 a 2026</span></li>
       <li id="case-punto-clave"><span class="otro-nombre">Punto Clave</span> <span class="otro-texto" data-i18n="puntoclave.text">Tienda en Next.js con pagos de Stripe en producción, 3D Secure y SPEI.</span> <span class="otro-fecha">2026</span> <a class="otro-enlace" href="https://puntoclaveshop.com.mx/" target="_blank" rel="noopener"><span data-i18n="link.store">Tienda</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></li>
       <li id="case-smart-cfo"><span class="otro-nombre">SmartCFO AI</span> <span class="otro-texto" data-i18n="smartcfo.text">Colaboración en un MVP de valuación de empresas y proyecciones financieras; producto privado.</span></li>
+    </ul>
+    <h3 class="otros-titulo" data-i18n="others.engineering">Ingeniería, en conteos</h3>
+    <p class="otros-intro" data-i18n="others.engineeringIntro">Conteos tomados del código. Un commit es un cambio guardado en el historial; un caso de prueba es una comprobación automática. Son conteos, no corridas, salvo donde dice «pasan».</p>
+    <ul class="otros">
+      <!-- fuente: repo privado del pronóstico: git rev-list --count HEAD = 565; grep def test_ en src/forecasting/tests = 205 en 31 archivos test_*.py -->
+      <li id="eng-forecast"><span class="otro-nombre" data-i18n="eng.forecastTitle">Pronóstico de demanda</span> <span class="otro-texto" data-i18n="eng.forecast">Pipeline de 22 pasos (Kedro, orquestado con Prefect), 565 commits y 205 funciones de prueba en 31 archivos del módulo de pronóstico.</span></li>
+      <!-- fuente: repo wolfbyte-core: grep it(/test( en tests/ = 743 en 63 archivos -->
+      <li id="eng-core"><span class="otro-nombre">WolfByte core</span> <span class="otro-texto" data-i18n="eng.core">Base común de los puntos de venta: 743 casos de prueba en 63 archivos.</span></li>
+      <!-- fuente: npx vitest run en ntl-viz/web = 72 passed; npx vitest run en tide-cycle-tracker = 71 passed (10-dic-2026) -->
+      <li id="eng-run"><span class="otro-nombre" data-i18n="eng.runTitle">Pruebas que pasan</span> <span class="otro-texto" data-i18n="eng.run">72 en el atlas de luces nocturnas y 71 en Tide, ejecutadas para esta página.</span></li>
     </ul>
   </section>
 

@@ -266,6 +266,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nota-enlaces a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
 .otros-titulo { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.5rem; }
+.otros-intro { margin: 0 0 0.75rem; max-width: 40rem; font: 400 0.9375rem/1.55 var(--sans); color: var(--curva-texto); }
 .otros { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
 .otros li {
   display: grid; grid-template-columns: 13rem minmax(0, 1fr) 6.5rem 5.5rem;
