@@ -202,6 +202,44 @@
       'edu.degree': 'B.A. in Economics, UNAM',
       'edu.detail': 'With honours, GPA 9.4 out of 10. October 2024.',
       'pub.text': 'Book chapter with the spatial models of night light and municipal poverty, under review at UNAM for publication by PUED.',
+      'gal.ntl.label': 'Screenshots of the night-light and poverty atlas',
+      'gal.ntl.1.alt': 'Atlas screenshot: map of Mexico with municipalities coloured by night-time light, controls on the left and a scatter plot on the right.',
+      'gal.ntl.1.cap': 'National view of the atlas: mean night-time light by municipality in 2024, with the light-versus-poverty chart on the right.',
+      'gal.ntl.2.alt': 'Atlas screenshot with Cuauhtémoc highlighted on a uniformly coloured map and a notice about the brightest class.',
+      'gal.ntl.2.cap': 'Zoom on Cuauhtémoc, Mexico City: in the brightest class light no longer tells municipalities apart, and the atlas says so.',
+      'gal.ntl.3.alt': 'Atlas screenshot with 152 municipalities selected in the scatter plot and highlighted on the night map of Mexico.',
+      'gal.ntl.3.cap': 'The “bright and poor” selection: 152 municipalities with a lot of light and 60% or more poverty. Dragging over the chart lights them up on the map.',
+      'gal.ntl.4.alt': 'Atlas reading screenshot with text on the left and a map of the Chiapas highlands on the right.',
+      'gal.ntl.4.cap': 'Guided reading: Chamula and Zinacantán exceed 96% poverty and sit at the 81st and 91st percentiles of light; light measures where people and street lighting are, not how much they earn.',
+      'gal.ntl.5.alt': 'Screenshot of the atlas errata page, with a “Says” versus “Should say” table.',
+      'gal.ntl.5.cap': 'Public errata page: the three errors in the original analysis, with what it said, what it should say and the fix.',
+      'gal.market.label': 'Charts from the market study',
+      'gal.market.1.alt': 'Map by area around a central point: blues and reds for restaurants in excess or in shortage.',
+      'gal.market.1.cap': 'Unserved demand by area (AGEB) around the restaurant: blue where there are more restaurants than the area supports, red where there are fewer. Spatial lag model, 400 areas.',
+      'gal.market.2.alt': 'Map with areas in red (high-high) and blue (low-low) around the restaurant.',
+      'gal.market.2.cap': 'High-value areas: clusters of the socioeconomic index by area (LISA), with 999 permutations and a 5% false discovery rate control.',
+      'gal.market.3.alt': 'Bar chart of monthly eating-out spending, survey versus model, for five groups.',
+      'gal.market.3.cap': 'Spending check: what the ENIGH 2024 survey reports against what the model computes, by eating-out spending group. The two highest-spending groups land within 7%; the lowest-spending one lands 25% below.',
+      'gal.housing.label': 'Charts from the housing analysis',
+      'gal.housing.1.alt': 'Horizontal bar chart of houses for sale by municipality in the Monterrey area.',
+      'gal.housing.1.cap': 'Houses listed for sale by municipality, as counted by the portal: 9,653 across 12 municipalities. Monterrey and San Pedro highlighted.',
+      'gal.housing.2.alt': 'Dot chart with ranges by municipality; San Pedro Garza García is the highest.',
+      'gal.housing.2.cap': 'List price per square metre of land by municipality: the dot is the median and the bar the interquartile range.',
+      'gal.housing.3.alt': 'Bar chart of ten neighbourhoods with price per m², number of listings and lot size.',
+      'gal.housing.3.cap': 'Ten neighbourhoods with their median price per square metre of land; median lot size is shown beside: the smaller the lot, the higher the price per m² for the same product.',
+      'gal.housing.4.alt': 'Scatter plot of price against land area with points for six types of zone.',
+      'gal.housing.4.cap': 'List price against land area, on a log scale, by type of zone. These are associations between listings, not causal effects.',
+      'gal.pos.label': 'Screens from the point-of-sale system',
+      'gal.pos.1.alt': 'Screenshot of the point-of-sale kitchen screen, with order cards.',
+      'gal.pos.1.cap': 'Kitchen screen: the orders to prepare, with no customer names or phone numbers.',
+      'gal.pos.2.alt': 'Hexagon map around the restaurant with driving minutes and delivery zones in orange.',
+      'gal.pos.2.cap': 'Delivery coverage by hexagon: the number is driving time in minutes, computed with OpenStreetMap; orange where delivery is offered.',
+      'gal.pos.3.alt': 'Line chart of daily orders with forecast, bars by weekday and a heat map by hour.',
+      'gal.pos.3.cap': 'Automatic analysis in the reports panel: daily orders with a 14-day forecast and an 80% probability band, Saturday as the strongest day and the peak hour.',
+      'gal.pos.4.alt': 'Heat map of orders by day and hour, and bars with the total per hour.',
+      'gal.pos.4.cap': 'Orders by weekday and hour: the busiest hour is 7 to 8 pm; the hourly total is used to plan shifts.',
+      'gal.prev': 'Previous',
+      'gal.next': 'Next',
       'certs.text': 'Geographic Data Science with Python (University of Chicago); Machine Learning with Apache Spark and PySpark; Databricks Fundamentals; Intro to Deep Learning and Time Series (Kaggle); Learning Amazon SageMaker (LinkedIn Learning).',
 
       'contact.text': 'I am looking for a full-time role or a long-term contract in research, public policy or data science, in Mexico City or remote from Mexico.',
@@ -303,6 +341,35 @@
   window.addEventListener('popstate', () => {
     language = requestedLanguage() || storedLanguage() || browserLanguage();
     render();
+  });
+
+  // Image carousels: swipe/scroll works without JS; buttons, arrow keys and the counter are added here.
+  document.querySelectorAll('.galeria').forEach((gallery) => {
+    const track = gallery.querySelector('.galeria-pista');
+    const slides = [...track.children];
+    const controls = gallery.querySelector('.galeria-control');
+    const prev = gallery.querySelector('.galeria-prev');
+    const next = gallery.querySelector('.galeria-next');
+    const count = gallery.querySelector('.galeria-cuenta');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const step = () => slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+    const current = () => Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / step())));
+    const go = (index) => track.scrollTo({ left: Math.min(slides.length - 1, Math.max(0, index)) * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+    const update = () => {
+      const index = current();
+      count.textContent = (index + 1) + ' / ' + slides.length;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    };
+    controls.hidden = false;
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(current() - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(current() + 1); }
+    });
+    track.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
+    update();
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
