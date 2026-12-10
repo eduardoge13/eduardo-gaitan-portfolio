@@ -5,6 +5,8 @@ services:
     restart: unless-stopped
     networks:
       - n8n_default
+    volumes:
+      - track-data:/var/log/track
     labels:
       - traefik.enable=true
       - traefik.docker.network=n8n_default
@@ -13,6 +15,9 @@ services:
       - traefik.http.routers.eduardo-portfolio.tls=true
       - traefik.http.routers.eduardo-portfolio.tls.certresolver=mytlschallenge
       - traefik.http.services.eduardo-portfolio.loadbalancer.server.port=80
+
+volumes:
+  track-data:
 
 networks:
   n8n_default:
