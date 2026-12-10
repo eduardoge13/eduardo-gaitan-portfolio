@@ -21,8 +21,8 @@
   <title>Eduardo Gaitán | Economía, datos espaciales e IA en producción</title>
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261210b">
-  <script src="script.js?v=20261210b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210c">
+  <script src="script.js?v=20261210c" defer></script>
   <script src="track.js?v=20261210-visitas" defer></script>
 </head>
 <body>
@@ -92,40 +92,54 @@
   <section class="linea" id="investigacion" aria-labelledby="research-title">
     <h2 id="research-title" data-i18n="doors.research">Investigación y política pública</h2>
 
-    <article class="nota" id="case-ntl" aria-labelledby="case-ntl-title">
+    <article class="nota" id="case-ntl" aria-labelledby="ntl-title">
       <header class="nota-cabeza">
-        <h3 id="case-ntl-title" data-i18n="ntl.title">Luces nocturnas y pobreza municipal</h3>
+        <h3 id="ntl-title" data-i18n="ntl.title">Luces nocturnas y pobreza municipal</h3>
         <p class="nota-meta" data-i18n="ntl.meta">2023 a 2026. Datos públicos. Capítulo de libro en revisión en la UNAM para su publicación por el PUED.</p>
       </header>
       <dl class="nota-cuerpo">
-        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="ntl.q">¿Qué tanto se parece el mapa de la luz que se ve de noche al mapa de la pobreza de cada municipio?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="ntl.d">NASA Black Marble (VIIRS) de 2019 a 2024, pobreza municipal del CONEVAL de 2020 y límites del Marco Geoestadístico 2020 del INEGI, unidos por clave para los 2,469 municipios.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd data-i18n="ntl.m">Pipeline geoespacial en Python y R con Parquet; modelos SLX, de rezago espacial y de error espacial. Como la luz de 2019 y 2020 viene en otra escala, cada año se compara por posiciones (cuantiles), no por valores. Atlas en Next.js con MapLibre y PMTiles.</dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="ntl.r">Más luz suele ir con menos pobreza, pero no siempre. La revisión del análisis original encontró tres errores de cálculo en la luz; están corregidos y documentados en una fe de erratas dentro del atlas.</dd>
-          <dd class="cifra"><span class="cifra-valor">ρ = −0.26</span><span class="cifra-nota" data-i18n="ntl.figure">correlación de rangos entre luz media 2024 y pobreza 2020</span></dd></div>
-        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="ntl.l">La medición municipal de pobreza más reciente es de 2020; la luz de los años siguientes no tiene contraparte oficial del mismo nivel. En los municipios más brillantes la luz se satura y ya no distingue entre ellos.</dd></div>
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="ntl.q">¿Qué tanto se parece el mapa de la luz que se ve de noche desde el espacio al mapa de la pobreza de cada municipio?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="ntl.d">Luz nocturna del satélite VIIRS de la NASA (Black Marble) de 2019 a 2024, porcentaje de población en pobreza por municipio del CONEVAL (2020) y límites municipales del INEGI, para los 2,469 municipios del país.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="ntl.m">Un pipeline geoespacial en Python y R calcula la luz media de cada municipio. Modelos que toman en cuenta a los municipios vecinos (SLX, de rezago espacial y de error espacial) prueban si la relación se sostiene al considerar la geografía. Como la luz de 2019 y 2020 viene en otra escala que la de 2021 en adelante, cada año se compara por orden (cuantiles) y no por valor. El atlas está hecho en Next.js con MapLibre y PMTiles.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="ntl.r">Más luz suele ir con menos pobreza, pero no siempre. Al revisar el análisis original se encontraron tres errores de cálculo en la luz; están corregidos y documentados en una fe de erratas dentro del atlas.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="ntl.fig">ρ = −0.26</span><span class="cifra-nota" data-i18n="ntl.mean">Correlación de rangos (Spearman) entre la luz de 2024 y la pobreza de 2020: negativa y débil. Los municipios más iluminados tienden a ser menos pobres, con muchas excepciones.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="ntl.l">La medición municipal de pobreza más reciente es de 2020, así que la luz de los años siguientes no tiene contraparte oficial. En los municipios más brillantes la luz se satura y ya no los distingue entre sí. Una correlación no prueba que una cosa cause la otra.</dd></div>
       </dl>
       <p class="nota-enlaces"><a href="https://github.com/eduardoge13/luces-noche-pobreza" target="_blank" rel="noopener"><span data-i18n="link.repo">Repositorio del análisis</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></p>
     </article>
 
-    <article class="nota" id="case-market-study" aria-labelledby="case-market-title">
+    <article class="nota" id="case-market-study" aria-labelledby="market-title">
       <header class="nota-cabeza">
-        <h3 id="case-market-title" data-i18n="market.title">Demanda, competencia y capital para un restaurante</h3>
+        <h3 id="market-title" data-i18n="market.title">Demanda, competencia y capital para un restaurante</h3>
         <p class="nota-meta" data-i18n="market.meta">Septiembre y octubre de 2026. Cliente confidencial.</p>
       </header>
       <dl class="nota-cuerpo">
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="market.q">¿Dónde está la demanda, quién compite por ella y cuánto capital hace falta para abrir?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="market.d">Unidades económicas del DENUE y datos del INEGI, con la operación del cliente.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd data-i18n="market.m">Modelo gravitacional de Huff calibrado y validado fuera de muestra; modelos OLS, SAR y SEM con validación cruzada por bloques espaciales; agrupación de la competencia; pronósticos ETS y SARIMA; 20,000 simulaciones Monte Carlo con sensibilidad de Sobol para el plan de capital.</dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="market.r">El modelo de Huff tuvo un error absoluto mediano de 23 % fuera de muestra, frente a 74 % de una línea base ingenua. Se entregó como reporte reproducible en Python y presentación para inversionistas.</dd>
-          <dd class="cifra"><span class="cifra-valor">23 % <span class="cifra-contra" data-i18n="market.vs">contra</span> 74 %</span><span class="cifra-nota" data-i18n="market.figure">error mediano fuera de muestra, modelo y línea base</span></dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="market.d">El directorio de negocios del INEGI (DENUE) para ubicar a la competencia, otros datos del INEGI y la operación del cliente.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="market.m">Un modelo de atracción que reparte la demanda según la distancia y el atractivo de cada local (modelo de Huff), calibrado y probado con datos que no usó para ajustarse. Regresiones que consideran a las zonas vecinas (OLS, SAR y SEM), validadas por bloques geográficos para no premiar al modelo por la simple cercanía. Agrupación de la competencia, pronósticos de series de tiempo (ETS y SARIMA) y 20,000 escenarios simulados (Monte Carlo) para el plan de capital, con un análisis de qué supuesto pesa más en el resultado (sensibilidad de Sobol).</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="market.r">Con datos que no vio, el error mediano del modelo de demanda fue de 23 %, contra 74 % de una línea base simple. Se entregó como reporte reproducible en Python y presentación para inversionistas.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="market.fig">23 %</span><span class="cifra-nota" data-i18n="market.mean">En la mitad de los casos el modelo se equivocó 23 % o menos; una regla simple, 74 %. Es unas tres veces más preciso que esa línea base.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="market.l">Los datos y las cifras del negocio son del cliente; aquí sólo se publican los métodos y las métricas de validación.</dd></div>
+      </dl>
+    </article>
+
+    <article class="nota" id="case-housing" aria-labelledby="housing-title">
+      <header class="nota-cabeza">
+        <h3 id="housing-title" data-i18n="housing.title">Precios de vivienda en Monterrey</h3>
+        <p class="nota-meta" data-i18n="housing.meta">Agosto de 2026. Datos públicos. Presentación de 17 láminas para desarrolladores.</p>
+      </header>
+      <dl class="nota-cuerpo">
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="housing.q">¿Qué explica el precio publicado de una casa en 12 municipios del área de Monterrey?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="housing.d">9,653 anuncios públicos reunidos con Playwright. Después de la limpieza quedaron 936 casas en 12 municipios, y 791 observaciones entraron al modelo.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="housing.m">Una regresión de precios hedónicos: estima cuánto suma al precio cada característica de la casa y de su ubicación. Se validó en 5 partes (validación cruzada KFold): el modelo se ajusta con cuatro quintas partes de los datos y se mide con la quinta que no vio, cinco veces.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="housing.r">El modelo explica alrededor de 85 % de la variación de los precios (R² de 0.85) y, en casas que no vio, su error mediano fue de 19 %.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="housing.fig">19 %</span><span class="cifra-nota" data-i18n="housing.mean">En la mitad de las casas que el modelo no había visto, el precio estimado quedó a 19 % o menos del precio publicado.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="housing.l">Son precios de anuncio, no de venta. El modelo describe asociaciones entre el precio y las características; no son efectos causales.</dd></div>
       </dl>
     </article>
 
     <h3 class="otros-titulo" data-i18n="others.research">Otros casos de investigación</h3>
     <ul class="otros">
-      <li id="case-housing"><span class="otro-nombre" data-i18n="housing.title">Precios de vivienda en Monterrey</span> <span class="otro-texto" data-i18n="housing.text">Modelo hedónico con 936 casas en 12 municipios: R² de 0.85 y 19 % de error mediano fuera de muestra.</span> <span class="otro-fecha" data-i18n="housing.date">2026</span></li>
       <li id="case-yoga-verde"><span class="otro-nombre">Yoga Verde</span> <span class="otro-texto" data-i18n="yoga.text">Estudio reproducible por canal, de elasticidad de precio y de geografía de ingresos con datos del INEGI, y la tienda en línea.</span> <span class="otro-fecha">2026</span> <a class="otro-enlace" href="https://yogaverdemx.com" target="_blank" rel="noopener"><span data-i18n="link.store">Tienda</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></li>
     </ul>
   </section>
@@ -133,45 +147,124 @@
   <section class="linea" id="produccion" aria-labelledby="production-title">
     <h2 id="production-title" data-i18n="doors.production">Datos e IA en producción</h2>
 
-    <article class="nota" id="case-forecasting" aria-labelledby="case-forecasting-title">
+    <article class="nota" id="case-forecasting" aria-labelledby="forecast-title">
       <header class="nota-cabeza">
-        <h3 id="case-forecasting-title" data-i18n="forecast.title">Pronóstico de demanda para un distribuidor</h3>
+        <h3 id="forecast-title" data-i18n="forecast.title">Pronóstico de demanda para un distribuidor</h3>
         <p class="nota-meta" data-i18n="forecast.meta">Septiembre de 2025 a mayo de 2026. Con SmartCFO AI. Sistemas privados del cliente.</p>
       </header>
       <dl class="nota-cuerpo">
-        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="forecast.q">¿Cuánto venderá cada sucursal de cada fabricante en las próximas 52 semanas?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="forecast.d">Unas 4,940 series de sucursal por fabricante en BigQuery, con variables del calendario mexicano.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd data-i18n="forecast.m">Pipeline en Kedro con Prophet, SARIMA, XGBoost y Croston/SBC; seguimiento de modelos en MLflow y ejecución con Cloud Build. Validación con las últimas 4 semanas.</dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="forecast.r">La vectorización hizo el pipeline 93 veces más rápido. Una regresión que producía pronósticos planos quedó documentada y corregida.</dd>
-          <dd class="cifra"><span class="cifra-valor">93×</span><span class="cifra-nota" data-i18n="forecast.figure">más rápido tras vectorizar</span></dd></div>
-        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="forecast.l">La ventana de validación, de 4 semanas, es corta frente al horizonte de 52. Los datos y el código son del cliente.</dd></div>
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="forecast.q">¿Cuánto venderá cada sucursal de los productos de cada fabricante en las próximas 52 semanas?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="forecast.d">Unas 4,940 series de ventas, una por cada combinación de sucursal y fabricante, en BigQuery, con el calendario mexicano como variable.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="forecast.m">Se comparan modelos candidatos (Prophet y XGBoost, con SARIMA como referencia; para ventas intermitentes, con muchas semanas en cero, también Croston/SBC) por su error en 4 semanas que el modelo no vio, y un modelo nuevo sólo reemplaza al vigente si se equivoca menos. La validación se repitió en varias corridas. Todo vive en un pipeline de Kedro que corre en Cloud Build; MLflow guarda cada corrida (96 registradas) y las versiones de los modelos. Al vectorizar el código (procesar las series en bloque en lugar de una por una), el pipeline corrió 93 veces más rápido, y una falla que producía pronósticos planos quedó documentada y corregida.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="forecast.r">En la validación más reciente, de abril de 2026, se evaluaron alrededor de 27,000 pronósticos con 4 semanas retenidas: el RMSSE promedio fue de 0.74 y la mediana, de 0.56, y 8 de cada 10 quedaron por debajo de 1. La primera corrida, en febrero de 2026, había dado 2.1, peor que el pronóstico ingenuo; la selección de modelos y el ajuste lo bajaron a 0.67 dos días después, y se mantuvo entre 0.67 y 0.78 en las corridas siguientes. El error absoluto medio fue de 6.3 cajas por semana pronosticada.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="forecast.fig">RMSSE 0.74</span><span class="cifra-nota" data-i18n="forecast.mean">RMSSE compara el error del modelo con el de un pronóstico ingenuo (repetir lo último): menor a 1 es mejor que el ingenuo; 0.74 ≈ 26 % menos error. La primera corrida dio 2.1.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="forecast.l">La ventana de validación, de 4 semanas, es corta frente al horizonte de 52. Uno de cada diez pronósticos evaluados queda con un RMSSE de 1.41 o más (percentil 90): ahí el modelo todavía no le gana al ingenuo. Los datos y el código son del cliente.</dd></div>
       </dl>
+      <div class="nota-anexo">
+        <figure class="captura"><img src="assets/pronostico-rmsse-corridas.webp" width="1600" height="688" loading="lazy" decoding="async" alt="Gráfica de línea del RMSSE medio por corrida de validación: 2.1 el 8 de febrero, 0.67 el 10 y 0.68 el 11 de febrero, 0.78 el 18 de febrero y 0.74 el 8 y 9 de abril de 2026; en abril también aparecen la mediana, 0.56, y el percentil 90, 1.41." data-i18n-alt="forecast.fig1Alt"><figcaption data-i18n="forecast.fig1Cap">Captura del monitoreo en MLflow. RMSSE medio en cada corrida de validación: de 2.1 el 8 de febrero de 2026 a 0.74 en abril. Se lee contra 1: por debajo, el modelo se equivoca menos que el pronóstico ingenuo. En abril se registraron además la mediana (0.56) y el percentil 90 (1.41).</figcaption></figure>
+        <figure class="captura"><img src="assets/pronostico-rmsse-distribucion.webp" width="1600" height="567" loading="lazy" decoding="async" alt="Histograma y curva acumulada del RMSSE de validación por pronóstico: la mayoría de los valores se concentra entre 0.2 y 1, con una cola larga hacia la derecha; la curva acumulada pasa de 0.8 cerca de un RMSSE de 1." data-i18n-alt="forecast.fig2Alt"><figcaption data-i18n="forecast.fig2Cap">Captura del monitoreo en MLflow. Validación con 4 semanas retenidas en una corrida de abril de 2026: 27,248 pronósticos evaluados y 86,233 observaciones. A la izquierda, cada barra cuenta cuántos pronósticos caen en ese rango de RMSSE; a la derecha, la proporción acumulada. Media 0.743, mediana 0.562, percentil 90 1.41: alrededor de 8 de cada 10 quedan por debajo de 1.</figcaption></figure>
+        <h4 data-i18n="forecast.whyTitle">¿Por qué RMSSE y no porcentaje de error (MAPE)?</h4>
+        <p class="nota-porque" data-i18n="forecast.why">Cada producto vende en una escala distinta: unos venden décimas de caja por semana y otros, decenas. Un error en porcentaje se dispara con las ventas pequeñas: pronosticar una caja cuando se vendió una décima ya es un error de 900 %. En esta validación el MAPE salía alrededor de 800 %, una cifra que no dice nada útil, y por eso se descartó. El RMSSE mide el error de cada serie contra su propia variación histórica, así que sí se puede promediar entre productos grandes y chicos.</p>
+      </div>
     </article>
 
-    <article class="nota" id="case-receipt-reader" aria-labelledby="case-receipt-title">
+    <article class="nota" id="case-receipt-reader" aria-labelledby="receipt-title">
       <header class="nota-cabeza">
-        <h3 id="case-receipt-title" data-i18n="receipt.title">Lector de tickets con Claude en Bear &amp; Chimps</h3>
-        <p class="nota-meta" data-i18n="receipt.meta">Julio a octubre de 2026. En producción.</p>
+        <h3 id="receipt-title" data-i18n="receipt.title">Lector de tickets con Claude</h3>
+        <p class="nota-meta" data-i18n="receipt.meta">Bear &amp; Chimps, julio a octubre de 2026. En producción.</p>
       </header>
       <dl class="nota-cuerpo">
         <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="receipt.q">¿Cómo pasar los tickets de compra de una cocina a la contabilidad sin capturarlos a mano?</dd></div>
-        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="receipt.d">Fotos de tickets de compra del negocio.</dd></div>
-        <div class="fila"><dt data-i18n="label.method">Método</dt><dd data-i18n="receipt.m">API de Claude con salidas estructuradas, validación de esquemas, control de costo por llamada y un modelo local de respaldo (Qwen3-VL). Vive dentro del punto de venta del negocio: Fastify, SQLite y React, con más de 1,300 pruebas automatizadas y despliegues con verificación y reversa.</dd></div>
-        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="receipt.r">El lector está en producción y cuesta unos dos centavos de dólar por ticket.</dd>
-          <dd class="cifra"><span class="cifra-valor">US$0.02</span><span class="cifra-nota" data-i18n="receipt.figure">por ticket leído, aproximado</span></dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="receipt.d">Fotos de los tickets de compra del negocio.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="receipt.m">La API de Claude lee cada foto y devuelve los datos en un formato fijo (salidas estructuradas), que se valida contra un esquema antes de guardarse. Cada llamada tiene un control de costo y hay un modelo local de respaldo (Qwen3-VL).</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="receipt.r">El lector está en producción y cuesta alrededor de US$0.02 por ticket.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="receipt.fig">US$0.02</span><span class="cifra-nota" data-i18n="receipt.mean">Leer 100 tickets cuesta unos 2 dólares en llamadas al modelo.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="receipt.l">El modelo propone y una persona aprueba antes de que algo se registre.</dd></div>
       </dl>
+    </article>
+
+    <article class="nota" id="case-pos" aria-labelledby="pos-title">
+      <header class="nota-cabeza">
+        <h3 id="pos-title" data-i18n="pos.title">Punto de venta de Bear &amp; Chimps</h3>
+        <p class="nota-meta" data-i18n="pos.meta">Julio a octubre de 2026. En producción.</p>
+      </header>
+      <dl class="nota-cuerpo">
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="pos.q">¿Cómo coordinar los pedidos de la web y de las plataformas de reparto entre cocina, empaque y reparto?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="pos.d">Pedidos del sitio web y de plataformas de reparto, que llegan por webhooks firmados (avisos automáticos con una firma que se verifica), y pagos con tarjeta.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="pos.m">Un sistema en Fastify, SQLite y React con una pantalla por estación (cocina, empaque y reparto) y bots de operación en Telegram. Los despliegues se hacen con un script que verifica el resultado y puede revertir el cambio.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="pos.r">El sistema está en producción, cubierto por más de 1,300 pruebas automatizadas.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="pos.fig">1,300+</span><span class="cifra-nota" data-i18n="pos.mean">Pruebas automáticas que revisan, en cada cambio, que lo que ya funcionaba siga funcionando.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="pos.l">Está hecho para la operación de un solo negocio.</dd></div>
+      </dl>
       <p class="nota-enlaces"><a href="https://bearandchimps.com" target="_blank" rel="noopener"><span data-i18n="link.business">Sitio del negocio</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></p>
+    </article>
+
+    <article class="nota" id="case-naturgy" aria-labelledby="naturgy-title">
+      <header class="nota-cabeza">
+        <h3 id="naturgy-title" data-i18n="naturgy.title">Casos atípicos y automatización en Naturgy</h3>
+        <p class="nota-meta" data-i18n="naturgy.meta">Enero a julio de 2025. Especialista en ciencia de datos.</p>
+      </header>
+      <dl class="nota-cuerpo">
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="naturgy.q">¿Cómo detectar los casos fuera de lo normal en los datos y quitarle horas de trabajo manual al área de finanzas?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="naturgy.d">Datos internos de la empresa, en conjunto con los equipos de Economía y Finanzas.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="naturgy.m">Dirigí un equipo para construir de punta a punta un modelo de detección de casos atípicos (Isolation Forest): ETL, orquestación, ajuste de hiperparámetros y análisis de desempeño en H2O y R. También modernicé un modelo de segmentación de clientes (K-Means) y desarrollé un modelo del consumo anual de gas natural que combina XGBoost con estacionalidad.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="naturgy.r">Siete procesos manuales de finanzas pasaron de 5 horas por tarea a menos de 1 minuto. La segmentación modernizada mejoró su precisión 15 % y se entrena 10 % más rápido.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="naturgy.fig">&lt; 1 min</span><span class="cifra-nota" data-i18n="naturgy.mean">Lo que hoy tarda cada una de esas siete tareas; antes tomaba 5 horas.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="naturgy.l">Datos y modelos internos de la empresa: no hay código ni datos públicos.</dd></div>
+      </dl>
+    </article>
+
+    <article class="nota" id="case-clinic" aria-labelledby="clinic-title">
+      <header class="nota-cabeza">
+        <h3 id="clinic-title" data-i18n="clinic.title">Expedientes clínicos</h3>
+        <p class="nota-meta" data-i18n="clinic.meta">2025 a 2026. Sistema privado de una clínica.</p>
+      </header>
+      <dl class="nota-cuerpo">
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="clinic.q">¿Cómo capturar una consulta completa sin perder lo escrito y con el diagnóstico bien codificado?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="clinic.d">Consultas, recetas y el catálogo completo de diagnósticos CIE-10.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="clinic.m">Express, PostgreSQL y React. La captura va en 8 pasos con autoguardado, recetas digitales y una bitácora de cambios. Pruebas que simulan a una persona usando el sistema de principio a fin (Playwright) y despliegue automático (CI/CD).</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="clinic.r">El sistema guía la consulta en 8 pasos, guarda solo mientras se escribe y busca el diagnóstico en un catálogo de 14,498 códigos.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="clinic.fig">14,498</span><span class="cifra-nota" data-i18n="clinic.mean">Códigos de diagnóstico de la clasificación internacional de enfermedades (CIE-10), cargados completos para buscar en lugar de escribir.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="clinic.l">Sistema privado del cliente: sin código ni datos públicos.</dd></div>
+      </dl>
+    </article>
+
+    <article class="nota" id="case-tide" aria-labelledby="tide-title">
+      <header class="nota-cabeza">
+        <h3 id="tide-title" data-i18n="tide.title">Tide</h3>
+        <p class="nota-meta" data-i18n="tide.meta">Octubre de 2026. Código público con licencia no comercial.</p>
+      </header>
+      <dl class="nota-cuerpo">
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="tide.q">¿Se puede estimar el próximo ciclo menstrual sin mandar datos íntimos a un servidor?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="tide.d">Lo que la persona registra en su teléfono: fechas de cada ciclo y, si las usa, pruebas de ovulación (LH).</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="tide.m">Una aplicación web instalable (PWA) en React y TypeScript que guarda todo en el teléfono. Con pocos ciclos, la predicción usa la mediana; con seis o más, un promedio que pesa más los ciclos recientes; unas reglas de confianza indican qué tan segura es cada estimación. La ovulación se estima a partir de las pruebas LH. Pruebas con Vitest y publicación en GitHub Pages.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="tide.r">Funciona sin servidor: ningún dato sale del teléfono.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="tide.fig">6 ciclos</span><span class="cifra-nota" data-i18n="tide.mean">Desde el sexto ciclo registrado, la predicción da más peso a los meses recientes; antes usa la mediana, que resiste mejor a un ciclo atípico.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="tide.l">Las estimaciones son estadísticas: con pocos ciclos registrados son menos seguras, y no sustituyen una consulta médica.</dd></div>
+      </dl>
+      <p class="nota-enlaces"><a href="https://github.com/eduardoge13/tide-cycle-tracker" target="_blank" rel="noopener"><span data-i18n="link.code">Código</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></p>
+    </article>
+
+    <article class="nota" id="case-flights" aria-labelledby="flights-title">
+      <header class="nota-cabeza">
+        <h3 id="flights-title" data-i18n="flights.title">Monitor de precios de vuelos</h3>
+        <p class="nota-meta" data-i18n="flights.meta">2026. Producto de datos.</p>
+      </header>
+      <dl class="nota-cuerpo">
+        <div class="fila"><dt data-i18n="label.question">Pregunta</dt><dd data-i18n="flights.q">¿Cuándo es de verdad bajo el precio de un vuelo para una ruta concreta?</dd></div>
+        <div class="fila"><dt data-i18n="label.data">Datos</dt><dd data-i18n="flights.d">Precios por ruta reunidos por un colector que corre como servicio en una PC con Windows.</dd></div>
+        <div class="fila"><dt data-i18n="label.method">Método</dt><dd><details class="metodo"><summary data-i18n="label.methodShow">Ver el método</summary><p data-i18n="flights.m">Cada ruta tiene su propio umbral: el promedio de sus precios menos una desviación estándar si es nacional, o menos dos si es internacional. Una API en FastAPI guarda los datos en el servidor y n8n sube un reporte en Excel a Google Drive.</p></details></dd></div>
+        <div class="fila fila-resultado"><dt data-i18n="label.result">Resultado</dt><dd data-i18n="flights.r">Una lista de seguimiento que marca las rutas por debajo de su umbral, con su reporte en Excel.</dd>
+          <dd class="cifra"><span class="cifra-valor" data-i18n="flights.fig">1 o 2 σ</span><span class="cifra-nota" data-i18n="flights.mean">σ es la desviación estándar: cuánto se mueve normalmente el precio de esa ruta. Un precio una o dos σ bajo el promedio es inusualmente bajo para esa ruta.</span></dd></div>
+        <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="flights.l">Es una regla sobre el historial, no un pronóstico: marca precios bajos, pero no predice si bajarán más.</dd></div>
+      </dl>
     </article>
 
     <h3 class="otros-titulo" data-i18n="others.production">Otros sistemas</h3>
     <ul class="otros">
       <li id="case-sentinel"><span class="otro-nombre">Sentinel</span> <span class="otro-texto" data-i18n="sentinel.text">Monitoreo de servidores con un analista de incidentes en Claude; nada se ejecuta sin aprobación humana y segundo factor.</span> <span class="otro-fecha">2026</span></li>
       <li id="case-agent-control-plane"><span class="otro-nombre" data-i18n="agents.title">Agentes de código</span> <span class="otro-texto" data-i18n="agents.text">Asigna tareas a Claude y Codex, corre sus pruebas y abre pull requests en borrador; nunca fusiona ni despliega solo.</span> <span class="otro-fecha">2026</span></li>
-      <li id="case-flights"><span class="otro-nombre" data-i18n="flights.title">Monitor de precios de vuelos</span> <span class="otro-texto" data-i18n="flights.text">Umbral por ruta a una o dos desviaciones estándar bajo la media, API en FastAPI y reporte en Excel con n8n.</span> <span class="otro-fecha">2026</span></li>
-      <li id="case-clinic"><span class="otro-nombre" data-i18n="clinic.title">Expedientes clínicos</span> <span class="otro-texto" data-i18n="clinic.text">Consulta en 8 pasos con autoguardado, recetas y el catálogo CIE-10 completo; sistema privado de una clínica.</span> <span class="otro-fecha" data-i18n="clinic.date">2025 a 2026</span></li>
       <li id="case-bots"><span class="otro-nombre" data-i18n="bots.title">Bots de ventas y atención</span> <span class="otro-texto" data-i18n="bots.text">Telegram y WhatsApp para registrar ventas y comisiones, con Google Sheets, Drive y n8n.</span> <span class="otro-fecha" data-i18n="bots.date">2025 a 2026</span></li>
-      <li id="case-tide"><span class="otro-nombre">Tide</span> <span class="otro-texto" data-i18n="tide.text">Registro de ciclo menstrual sin servidor: los datos se quedan en el teléfono. Código público con licencia no comercial.</span> <span class="otro-fecha">2026</span> <a class="otro-enlace" href="https://github.com/eduardoge13/tide-cycle-tracker" target="_blank" rel="noopener"><span data-i18n="link.code">Código</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></li>
       <li id="case-punto-clave"><span class="otro-nombre">Punto Clave</span> <span class="otro-texto" data-i18n="puntoclave.text">Tienda en Next.js con pagos de Stripe en producción, 3D Secure y SPEI.</span> <span class="otro-fecha">2026</span> <a class="otro-enlace" href="https://puntoclaveshop.com.mx/" target="_blank" rel="noopener"><span data-i18n="link.store">Tienda</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></li>
       <li id="case-smart-cfo"><span class="otro-nombre">SmartCFO AI</span> <span class="otro-texto" data-i18n="smartcfo.text">Colaboración en un MVP de valuación de empresas y proyecciones financieras; producto privado.</span></li>
     </ul>

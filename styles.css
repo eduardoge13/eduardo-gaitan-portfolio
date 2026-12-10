@@ -229,7 +229,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nota-cuerpo { margin: 0; }
 .fila {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 37rem) minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 36rem) minmax(0, 1fr);
   column-gap: 2rem;
   padding-top: 0.55rem; padding-bottom: 0.55rem;
 }
@@ -237,7 +237,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .fila dd { grid-column: 2; margin: 0; }
 .fila .cifra {
   grid-column: 3; grid-row: 1; align-self: start;
-  display: grid; gap: 0.25rem; max-width: 15rem;
+  display: grid; gap: 0.35rem; max-width: 18rem;
   font-family: var(--sans);
 }
 .cifra-valor {
@@ -246,9 +246,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   white-space: nowrap;
 }
 .cifra-contra { font-weight: 400; font-size: 0.875rem; color: var(--curva-texto); letter-spacing: 0; }
-.cifra-nota { font-size: 0.8125rem; line-height: 1.45; color: var(--curva-texto); }
+.cifra-nota { font-size: 0.875rem; line-height: 1.5; color: var(--curva-texto); }
+.metodo summary {
+  display: inline-flex; align-items: center; min-height: 44px; cursor: pointer;
+  font: 500 0.9375rem/1.3 var(--sans); color: var(--rezago);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+}
+.metodo summary:hover { text-decoration-thickness: 2px; }
+.metodo p { padding-bottom: 0.25rem; }
+
+/* Capturas de monitoreo dentro de una nota: enmarcadas como lámina de informe */
+.nota-anexo { margin: 1rem 0 1.5rem 8.5rem; max-width: 54rem; display: grid; gap: 1.5rem; }
+.captura { margin: 0; }
+.captura img { width: 100%; background: #fff; border: 1px solid var(--curva); padding: 0.5rem; }
+.captura figcaption { margin-top: 0.6rem; font: 400 0.875rem/1.55 var(--sans); color: #3a4644; max-width: 33rem; }
+.nota-anexo h4 { margin: 0.5rem 0 0; font: 500 1.125rem/1.35 var(--serif); }
+.nota-porque { max-width: 40rem; }
 .nota-enlaces { margin: 0.75rem 0 1.25rem; padding-left: 8.5rem; font-family: var(--sans); font-size: 0.9375rem; }
-.nota-enlaces a { display: inline-flex; align-items: center; min-height: 44px; }
+.nota-enlaces a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
 .otros-titulo { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.5rem; }
 .otros { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
@@ -320,6 +335,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .fila { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1.25rem; }
   .fila .cifra { grid-column: 2; grid-row: auto; margin-top: 0.6rem; }
   .nota-enlaces { padding-left: 7.25rem; }
+  .nota-anexo { margin-left: 7.25rem; }
   .otros li { grid-template-columns: minmax(0, 1fr) auto; }
   .otro-nombre, .otro-texto { grid-column: 1 / -1; }
   .otro-fecha { grid-column: 1; }
@@ -338,6 +354,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .fila dt { line-height: 1.5; margin-bottom: 0.1rem; }
   .fila .cifra { margin-top: 0.75rem; }
   .nota-enlaces { padding-left: 0; }
+  .nota-anexo { margin-left: 0; }
+  .captura img { padding: 0.25rem; }
   .trayectoria li { grid-template-columns: minmax(0, 1fr); }
   .periodo { grid-row: auto; }
   .presentacion-texto { font-size: 1.125rem; }

@@ -41,3 +41,6 @@ Source: the ntl-viz atlas static export (web/out, commit 45648fc), default layer
 
 fonts/literata-latin-opsz-normal.woff2, fonts/public-sans-latin-wght-normal.woff2
 Literata (TypeTogether) and Public Sans (USWDS), SIL Open Font License 1.1, latin subset from @fontsource-variable 5.3.1. Self-hosted.
+
+pronostico-rmsse-corridas.webp, pronostico-rmsse-distribucion.webp
+Source: MLflow monitoring charts exported by the demand-forecasting project (private client): run_history_rmsse_trend.png and validation_rmsse_distribution.png of run 537a51f0. Resized to 1600 px wide and converted to WebP; data and labels unchanged. Charts with SKU or branch codes were not used.
