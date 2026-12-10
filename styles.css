@@ -266,6 +266,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Carrusel de imágenes por proyecto: desliza sin JavaScript; los botones lo mejoran */
 .galeria { display: grid; gap: 0.75rem; }
 .galeria-pista { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 0.25rem; }
+.galeria-angosta { max-width: 22rem; }
 .galeria-pista:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 .galeria-lamina { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
 .galeria-lamina img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--curva); }

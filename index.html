@@ -21,8 +21,8 @@
   <title>Eduardo Gaitán | Economía, datos espaciales e IA en producción</title>
   <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261210e">
-  <script src="script.js?v=20261210e" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210f">
+  <script src="script.js?v=20261210f" defer></script>
   <script src="track.js?v=20261210-visitas" defer></script>
 </head>
 <body>
@@ -210,8 +210,17 @@
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="forecast.l">La ventana de validación, de 4 semanas, es corta frente al horizonte de 52. Uno de cada diez pronósticos evaluados queda con un RMSSE de 1.41 o más (percentil 90): ahí el modelo todavía no le gana al ingenuo. Los datos y el código son del cliente.</dd></div>
       </dl>
       <div class="nota-anexo">
-        <figure class="captura"><img src="assets/pronostico-rmsse-corridas.webp" width="1600" height="688" loading="lazy" decoding="async" alt="Gráfica de línea del RMSSE medio por corrida de validación: 2.1 el 8 de febrero, 0.67 el 10 y 0.68 el 11 de febrero, 0.78 el 18 de febrero y 0.74 el 8 y 9 de abril de 2026; en abril también aparecen la mediana, 0.56, y el percentil 90, 1.41." data-i18n-alt="forecast.fig1Alt"><figcaption data-i18n="forecast.fig1Cap">Captura del monitoreo en MLflow. RMSSE medio en cada corrida de validación: de 2.1 el 8 de febrero de 2026 a 0.74 en abril. Se lee contra 1: por debajo, el modelo se equivoca menos que el pronóstico ingenuo. En abril se registraron además la mediana (0.56) y el percentil 90 (1.41).</figcaption></figure>
-        <figure class="captura"><img src="assets/pronostico-rmsse-distribucion.webp" width="1600" height="567" loading="lazy" decoding="async" alt="Histograma y curva acumulada del RMSSE de validación por pronóstico: la mayoría de los valores se concentra entre 0.2 y 1, con una cola larga hacia la derecha; la curva acumulada pasa de 0.8 cerca de un RMSSE de 1." data-i18n-alt="forecast.fig2Alt"><figcaption data-i18n="forecast.fig2Cap">Captura del monitoreo en MLflow. Validación con 4 semanas retenidas en una corrida de abril de 2026: 27,248 pronósticos evaluados y 86,233 observaciones. A la izquierda, cada barra cuenta cuántos pronósticos caen en ese rango de RMSSE; a la derecha, la proporción acumulada. Media 0.743, mediana 0.562, percentil 90 1.41: alrededor de 8 de cada 10 quedan por debajo de 1.</figcaption></figure>
+        <div class="galeria" role="group" aria-label="Capturas del monitoreo en MLflow" data-i18n-label="gal.forecast.label">
+          <div class="galeria-pista" tabindex="0">
+            <figure class="galeria-lamina" role="group" aria-label="1 / 2"><img src="assets/pronostico-rmsse-corridas.webp" width="1600" height="688" loading="lazy" decoding="async" alt="Gráfica de línea del RMSSE medio por corrida de validación: 2.1 el 8 de febrero, 0.67 el 10 y 0.68 el 11 de febrero, 0.78 el 18 de febrero y 0.74 el 8 y 9 de abril de 2026; en abril también aparecen la mediana, 0.56, y el percentil 90, 1.41." data-i18n-alt="forecast.fig1Alt"><figcaption data-i18n="forecast.fig1Cap">Captura del monitoreo en MLflow. RMSSE medio en cada corrida de validación: de 2.1 el 8 de febrero de 2026 a 0.74 en abril. Se lee contra 1: por debajo, el modelo se equivoca menos que el pronóstico ingenuo. En abril se registraron además la mediana (0.56) y el percentil 90 (1.41).</figcaption></figure>
+                    <figure class="galeria-lamina" role="group" aria-label="2 / 2"><img src="assets/pronostico-rmsse-distribucion.webp" width="1600" height="567" loading="lazy" decoding="async" alt="Histograma y curva acumulada del RMSSE de validación por pronóstico: la mayoría de los valores se concentra entre 0.2 y 1, con una cola larga hacia la derecha; la curva acumulada pasa de 0.8 cerca de un RMSSE de 1." data-i18n-alt="forecast.fig2Alt"><figcaption data-i18n="forecast.fig2Cap">Captura del monitoreo en MLflow. Validación con 4 semanas retenidas en una corrida de abril de 2026: 27,248 pronósticos evaluados y 86,233 observaciones. A la izquierda, cada barra cuenta cuántos pronósticos caen en ese rango de RMSSE; a la derecha, la proporción acumulada. Media 0.743, mediana 0.562, percentil 90 1.41: alrededor de 8 de cada 10 quedan por debajo de 1.</figcaption></figure>
+          </div>
+          <div class="galeria-control" hidden>
+            <button type="button" class="galeria-prev" data-i18n="gal.prev">Anterior</button>
+            <span class="galeria-cuenta" aria-live="polite">1 / 2</span>
+            <button type="button" class="galeria-next" data-i18n="gal.next">Siguiente</button>
+          </div>
+        </div>
         <h4 data-i18n="forecast.whyTitle">¿Por qué RMSSE y no porcentaje de error (MAPE)?</h4>
         <p class="nota-porque" data-i18n="forecast.why">Cada producto vende en una escala distinta: unos venden décimas de caja por semana y otros, decenas. Un error en porcentaje se dispara con las ventas pequeñas: pronosticar una caja cuando se vendió una décima ya es un error de 900 %. En esta validación el MAPE salía alrededor de 800 %, una cifra que no dice nada útil, y por eso se descartó. El RMSSE mide el error de cada serie contra su propia variación histórica, así que sí se puede promediar entre productos grandes y chicos.</p>
         <h4 data-i18n="forecast.note2Title">Lo que aprendí: ganar en la métrica no basta</h4>
@@ -278,6 +287,20 @@
           <dd class="cifra"><span class="cifra-valor" data-i18n="clinic.fig">14,498</span><span class="cifra-nota" data-i18n="clinic.mean">Códigos de diagnóstico de la clasificación internacional de enfermedades (CIE-10), cargados completos para buscar en lugar de escribir.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="clinic.l">Sistema privado del cliente: sin código ni datos públicos.</dd></div>
       </dl>
+      <div class="nota-anexo">
+        <div class="galeria" role="group" aria-label="Pantallas del sistema de consulta con datos de demostración" data-i18n-label="gal.clinic.label">
+          <div class="galeria-pista" tabindex="0">
+            <figure class="galeria-lamina" role="group" aria-label="1 / 3"><img src="assets/g-clinica-paciente.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Captura del formulario de paciente y signos vitales de un sistema de consulta externa, con datos de demostración." data-i18n-alt="gal.clinic.1.alt"><figcaption data-i18n="gal.clinic.1.cap">Captura de paciente y signos vitales, con un paciente de demostración: cada campo tiene su rango normal a la vista.</figcaption></figure>
+            <figure class="galeria-lamina" role="group" aria-label="2 / 3"><img src="assets/g-clinica-consulta.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Captura del paso de valoración con motivo de consulta e interrogatorio, datos de demostración." data-i18n-alt="gal.clinic.2.alt"><figcaption data-i18n="gal.clinic.2.cap">La consulta en cuatro pasos (paciente, valoración, plan y cierre), con guardado automático.</figcaption></figure>
+            <figure class="galeria-lamina" role="group" aria-label="3 / 3"><img src="assets/g-clinica-cie.webp" width="1400" height="584" loading="lazy" decoding="async" alt="Captura del buscador de diagnósticos CIE-10 con resultados para faringitis." data-i18n-alt="gal.clinic.3.alt"><figcaption data-i18n="gal.clinic.3.cap">Búsqueda de diagnósticos en el catálogo CIE-10: al escribir «faringitis» sugiere los códigos con su categoría.</figcaption></figure>
+          </div>
+          <div class="galeria-control" hidden>
+            <button type="button" class="galeria-prev" data-i18n="gal.prev">Anterior</button>
+            <span class="galeria-cuenta" aria-live="polite">1 / 3</span>
+            <button type="button" class="galeria-next" data-i18n="gal.next">Siguiente</button>
+          </div>
+        </div>
+      </div>
     </article>
 
     <article class="nota" id="case-tide" aria-labelledby="tide-title">
@@ -293,6 +316,20 @@
           <dd class="cifra"><span class="cifra-valor" data-i18n="tide.fig">6 ciclos</span><span class="cifra-nota" data-i18n="tide.mean">Desde el sexto ciclo registrado, la predicción da más peso a los meses recientes; antes usa la mediana, que resiste mejor a un ciclo atípico.</span></dd></div>
         <div class="fila"><dt data-i18n="label.limit">Límite</dt><dd data-i18n="tide.l">Las estimaciones son estadísticas: con pocos ciclos registrados son menos seguras, y no sustituyen una consulta médica.</dd></div>
       </dl>
+      <div class="nota-anexo">
+        <div class="galeria galeria-angosta" role="group" aria-label="Pantallas de la app Tide con datos de ejemplo" data-i18n-label="gal.tide.label">
+          <div class="galeria-pista" tabindex="0">
+            <figure class="galeria-lamina" role="group" aria-label="1 / 3"><img src="assets/g-tide-hoy.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Captura móvil de la app Tide: un anillo con el día 10 de aproximadamente 30 y la fase folicular." data-i18n-alt="gal.tide.1.alt"><figcaption data-i18n="gal.tide.1.cap">Pantalla «Hoy» con datos de ejemplo: el día del ciclo, la fase y una estimación del próximo periodo, en palabras sencillas.</figcaption></figure>
+            <figure class="galeria-lamina" role="group" aria-label="2 / 3"><img src="assets/g-tide-calendario.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Captura móvil del calendario de Tide con días marcados por color." data-i18n-alt="gal.tide.2.alt"><figcaption data-i18n="gal.tide.2.cap">Calendario con periodo, ovulación y días fértiles estimados; lo estimado se dibuja con línea punteada, no como un hecho.</figcaption></figure>
+            <figure class="galeria-lamina" role="group" aria-label="3 / 3"><img src="assets/g-tide-resumen.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Captura móvil del resumen de Tide con tarjetas de ciclo promedio, mediano y una gráfica de barras." data-i18n-alt="gal.tide.3.alt"><figcaption data-i18n="gal.tide.3.cap">Resumen calculado en el teléfono: ciclo promedio y mediano, y las barras por ciclo; los ciclos inusuales van con rayas y pesan menos.</figcaption></figure>
+          </div>
+          <div class="galeria-control" hidden>
+            <button type="button" class="galeria-prev" data-i18n="gal.prev">Anterior</button>
+            <span class="galeria-cuenta" aria-live="polite">1 / 3</span>
+            <button type="button" class="galeria-next" data-i18n="gal.next">Siguiente</button>
+          </div>
+        </div>
+      </div>
       <p class="nota-enlaces"><a href="https://github.com/eduardoge13/tide-cycle-tracker" target="_blank" rel="noopener"><span data-i18n="link.code">Código</span><span class="sr-only" data-i18n="newTab">(se abre en una pestaña nueva)</span></a></p>
     </article>
 
