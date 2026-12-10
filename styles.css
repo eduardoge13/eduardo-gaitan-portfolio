@@ -49,9 +49,9 @@ p { margin-bottom: 16px; }
 .cv-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--mint); font-weight: 600; }
 #cv-variant { color: var(--muted); font-size: 15px; }
 .cv-versions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-.cv-more { flex-basis: 100%; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.cv-more { flex-basis: 100%; font-size: 14px; }
 .cv-v { white-space: nowrap; }
-.cv-versions a { color: var(--mint); font-weight: 600; display: inline-block; padding: 10px 2px; }
+.cv-versions a { color: var(--mint); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 6px; }
 .hero-art img { aspect-ratio: 8/5; object-fit: contain; background: #0a0a0a; }
 .hero-art a { display: block; }
 .work-section, .capabilities-section { padding-top: 64px; }
