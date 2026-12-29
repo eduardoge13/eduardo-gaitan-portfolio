@@ -311,7 +311,7 @@ story += [
 story += section("Additional Projects &amp; Public Code")
 story += [
     entry(project_header("Night-time lights and poverty atlas | "
-                         f"{link('https://github.com/eduardoge13/luces-noche-pobreza', 'github.com/eduardoge13/luces-noche-pobreza')}",
+                         f"{link('https://ntl.srv1175749.hstgr.cloud', 'ntl.srv1175749.hstgr.cloud')}",
                          "2023 - 2026"),
           "NASA VIIRS Black Marble vs CONEVAL poverty for 2,469 municipalities (2019-2024) for an academic book "
           "chapter; SLX, spatial-lag and spatial-error models; Next.js + MapLibre + PMTiles atlas whose audit "

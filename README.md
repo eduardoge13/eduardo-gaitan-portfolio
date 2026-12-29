@@ -40,7 +40,7 @@ There is one visible CV download action at `#cv`, with an explicit version label
 - AI/data view: AI/data CV, `/Eduardo_Gaitan_CV_AI_Data_Scientist_2026.pdf`.
 
 The Dockerfile serves each route as its actual PDF, including the targeted AI/data CV under a neutral
-public filename. Application-specific filenames are retained for upload and local tracking.
+filename, the same one it has in this repo. This repo is public: keep application-specific versions out of it.
 
 ## Language and sharing
 
