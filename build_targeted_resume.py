@@ -1,4 +1,4 @@
-"""Build the English Airtm AI Data Scientist CV (at most two US-letter pages).
+"""Build the English AI Data Scientist CV (at most two US-letter pages).
 
 Run: uv run --with reportlab python build_targeted_resume.py
 Optional: --output /absolute/path/to/resume.pdf
@@ -18,19 +18,19 @@ from reportlab.platypus import HRFlowable, PageBreak, Paragraph, Spacer
 import build_resume as base
 
 
-OUTPUT = base.ROOT / "output" / "pdf" / "Eduardo_Gaitan_CV_Airtm_AI_Data_Scientist_2026.pdf"
+OUTPUT = base.ROOT / "output" / "pdf" / "Eduardo_Gaitan_CV_AI_Data_Scientist_2026.pdf"
 DOC_TITLE = "Eduardo Gaitán - AI Data Scientist (November 2026)"
 DOC_SUBJECT = "AI agent workflows, analytics automation, machine learning and financial analytics"
 
 # Readable, single-column text with the same restrained design as the general CV.
-body = ParagraphStyle("AirtmBody", parent=base.body, fontSize=10.2, leading=12.6, spaceAfter=3)
-summary = ParagraphStyle("AirtmSummary", parent=body, textColor=base.BLACK, spaceAfter=2)
-bullet = ParagraphStyle("AirtmBullet", parent=body, leftIndent=14, firstLineIndent=-9,
+body = ParagraphStyle("TargetedBody", parent=base.body, fontSize=10.2, leading=12.6, spaceAfter=3)
+summary = ParagraphStyle("TargetedSummary", parent=body, textColor=base.BLACK, spaceAfter=2)
+bullet = ParagraphStyle("TargetedBullet", parent=body, leftIndent=14, firstLineIndent=-9,
                         bulletIndent=5, fontSize=10.1, leading=12.5, spaceAfter=2)
-job = ParagraphStyle("AirtmJob", parent=base.job, fontSize=10, leading=12.2)
-job_date = ParagraphStyle("AirtmDate", parent=base.job_date, fontSize=9.2, leading=12.2)
-project = ParagraphStyle("AirtmProject", parent=job, spaceBefore=3, spaceAfter=1)
-section_title = ParagraphStyle("AirtmSection", parent=base.section_title,
+job = ParagraphStyle("TargetedJob", parent=base.job, fontSize=10, leading=12.2)
+job_date = ParagraphStyle("TargetedDate", parent=base.job_date, fontSize=9.2, leading=12.2)
+project = ParagraphStyle("TargetedProject", parent=job, spaceBefore=3, spaceAfter=1)
+section_title = ParagraphStyle("TargetedSection", parent=base.section_title,
                                fontSize=10.5, leading=12.5, spaceBefore=4)
 
 

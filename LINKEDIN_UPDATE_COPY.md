@@ -46,7 +46,7 @@ Portfolio: https://eduardo.srv1175749.hstgr.cloud · GitHub: https://github.com/
 
 - Portfolio and CV: https://eduardo.srv1175749.hstgr.cloud
 - Tide, open-source cycle tracker (PWA, statistics, privacy by design): https://github.com/eduardoge13/tide-cycle-tracker
-- Night-time lights and poverty (spatial econometrics): https://github.com/eduardoge13/luces-noche-pobreza
+- Night-time lights and poverty (spatial econometrics): https://ntl.srv1175749.hstgr.cloud
 - Bear&Chimps: site, POS and kitchen-display screens (Fastify, React, Stripe, Claude API): https://bearandchimps.com
 - Payment reminder system (RFM, Twilio, Notion): https://github.com/eduardoge13/payments-reminder
 - Yoga Verde store and market study: https://yogaverdemx.com

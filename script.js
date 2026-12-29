@@ -23,7 +23,7 @@
     "case-ntl.tech": "Python / R · Spatial econometrics · MapLibre · INEGI / CONEVAL",
     "case-ntl.detail0": "NASA VIIRS Black Marble imagery compared with CONEVAL poverty data for 2,469 municipalities; SLX, spatial-lag and spatial-error models for a book chapter. An atlas built with Next.js, MapLibre and PMTiles; an audit documented three errors in the original analysis.",
     "case-ntl.extra": "The atlas brings together data from 2019 to 2024.",
-    "case-ntl.link": "View repository",
+    "case-ntl.link": "View atlas",
     "case-ntl.title": "Nighttime lights and poverty",
     "case-ntl.scope": "Research",
     "case-ntl.lead": "Research combining satellite imagery and municipal poverty data, with an atlas to explore the results.",

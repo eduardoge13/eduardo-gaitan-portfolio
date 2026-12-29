@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 CV_ROUTES = {
     "/Eduardo_Gaitan_Resume_2026.pdf": "Eduardo_Gaitan_Resume_2026.pdf",
     "/Eduardo_Gaitan_CV_AI_Data_Scientist_2026.pdf":
-        "Eduardo_Gaitan_CV_Airtm_AI_Data_Scientist_2026.pdf",
+        "Eduardo_Gaitan_CV_AI_Data_Scientist_2026.pdf",
 }
 
 
